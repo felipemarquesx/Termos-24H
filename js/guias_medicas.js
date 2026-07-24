@@ -442,22 +442,8 @@ function executarAcaoOperadora(event, acaoNome, operadoraNome) {
         return;
     }
 
-    if (acaoNome === 'Termo Cirúrgico') {
-        const modalEl = document.getElementById('modal-termo-manutencao');
-        if (modalEl) {
-            const modalBs = new bootstrap.Modal(modalEl);
-            modalBs.show();
-        }
-        return;
-    }
-
-    if (acaoNome === 'Ambos (Termo + OPME)') {
-        imprimirGuiaOpme(operadoraNome);
-        const modalEl = document.getElementById('modal-termo-manutencao');
-        if (modalEl) {
-            const modalBs = new bootstrap.Modal(modalEl);
-            modalBs.show();
-        }
+    if (acaoNome === 'Termo Cirúrgico' || acaoNome === 'Ambos (Termo + OPME)') {
+        // Botão inclicável / em desenvolvimento
         return;
     }
 

@@ -54,10 +54,10 @@
 
                 <div class="menu-divider"></div>
 
-                <a href="#" id="menu-passagem" class="menu-item" onclick="return false;" style="cursor: default;" title="Em manutenção">
+                <a href="#" id="menu-passagem" class="menu-item" onclick="return false;" style="cursor: default;" title="Em desenvolvimento">
                     <i class="bi bi-arrow-left-right"></i>
                     <span>Passagem de Plantão</span>
-                    <span class="badge bg-warning text-dark ms-auto" style="font-size: 0.6rem; padding: 3px 6px; border-radius: 4px; font-weight: 700;">Manutenção</span>
+                    <span class="badge bg-warning text-dark ms-auto" style="font-size: 0.6rem; padding: 3px 6px; border-radius: 4px; font-weight: 700;">Desenvolvimento</span>
                 </a>
 
                 <a href="#" class="menu-item" data-bs-toggle="modal" data-bs-target="#modal-adendos">
@@ -187,7 +187,7 @@
 
                         <!-- Card Passagem de Plantão (Em Desenvolvimento) -->
                         <div class="col-12 col-md-4 d-flex align-items-stretch justify-content-center">
-                            <div class="card-opcao card-passagem-menu text-center w-100 h-100 d-flex flex-column justify-content-between" style="cursor: default;" title="Em manutenção" onclick="event.stopPropagation(); return false;">
+                            <div class="card-opcao card-passagem-menu text-center w-100 h-100 d-flex flex-column justify-content-between" style="cursor: default;" title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
                                 <div class="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100">
                                     <span class="text-warning fw-bold mb-1 d-flex align-items-center gap-1" style="font-size: 0.68rem; letter-spacing: 0.5px; color: #f59e0b !important;">
                                         <i class="bi bi-wrench-adjustable" style="font-size: 0.75rem;"></i> EM DESENVOLVIMENTO
@@ -429,11 +429,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'SUS')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'SUS')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'SUS')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="SUS" data-pdf="AIH - SUS.pdf">
@@ -452,11 +452,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'AMIL')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'AMIL')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'AMIL')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="AMIL" data-pdf="AMIL.pdf">
@@ -475,11 +475,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'ASFAL')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'ASFAL')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'ASFAL')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="ASFAL" data-pdf="ASFAL.pdf">
@@ -498,11 +498,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'BRADESCO')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'BRADESCO')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'BRADESCO')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="BRADESCO" data-pdf="BRADESCO.pdf">
@@ -521,11 +521,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'CAMED')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'CAMED')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'CAMED')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="CAMED" data-pdf="CAMED.pdf">
@@ -544,11 +544,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'CAPSESP')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'CAPSESP')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'CAPSESP')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="CAPSESP" data-pdf="CAPSESP.pdf">
@@ -567,11 +567,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'CASSI')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'CASSI')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'CASSI')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="CASSI" data-pdf="CASSI.pdf">
@@ -590,11 +590,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'FUNCEF')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'FUNCEF')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'FUNCEF')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="FUNCEF" data-pdf="FUNCEF.pdf">
@@ -613,11 +613,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'GEAP')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'GEAP')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'GEAP')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="GEAP" data-pdf="GEAP.pdf">
@@ -636,11 +636,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'LIFE')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'LIFE')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'LIFE')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="LIFE" data-pdf="LIFE.pdf">
@@ -659,11 +659,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'ASSEFAZ')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'ASSEFAZ')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'ASSEFAZ')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="ASSEFAZ" data-pdf="PADRÃO.pdf">
@@ -682,11 +682,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'PADRÃO')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'PADRÃO')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'PADRÃO')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="PADRÃO" data-pdf="PADRÃO.pdf">
@@ -705,11 +705,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'PETROBRAS')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'PETROBRAS')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'PETROBRAS')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="PETROBRAS" data-pdf="PETROBRAS.pdf">
@@ -728,11 +728,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'SMILE')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'SMILE')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'SMILE')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="SMILE" data-pdf="SMILE.pdf">
@@ -751,11 +751,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'SUL AMERICA')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'SUL AMERICA')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'SUL AMERICA')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="SUL AMERICA" data-pdf="SUL AMERICA.pdf">
@@ -774,11 +774,11 @@
                                                 <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Guia OPME', 'UNIMED')">
                                                     <i class="bi bi-file-earmark-medical text-primary"></i> Guia OPME
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Termo Cirúrgico', 'UNIMED')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Termo Cirúrgico
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Termo Cirúrgico
                                                 </button>
-                                                <button type="button" class="popover-option-btn" onclick="executarAcaoOperadora(event, 'Ambos (Termo + OPME)', 'UNIMED')">
-                                                    <i class="bi bi-wrench-adjustable text-warning"></i> Ambos (Termo + OPME)
+                                                <button type="button" class="popover-option-btn disabled" disabled title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                                                    <i class="bi bi-wrench-adjustable text-secondary"></i> Ambos (Termo + OPME)
                                                 </button>
                                             </div>
                                             <div class="internacao-logo-body" data-operadora="UNIMED" data-pdf="UNIMED.pdf">
@@ -1322,7 +1322,7 @@
                 <div class="modal-header border-0 bg-light text-dark"
                     style="border-radius: 20px 20px 0 0; padding: 20px;">
                     <h5 class="modal-title fw-bold" id="modalEscalaLabel"
-                        style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #1e3a5f;">EM MANUTENÇÃO</h5>
+                        style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #1e3a5f;">EM DESENVOLVIMENTO</h5>
                 </div>
                 <div class="modal-body p-4 text-center"
                     style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; line-height: 1.6; color: #4a5c70;">
@@ -1349,7 +1349,7 @@
                 <div class="modal-header border-0 bg-light text-dark"
                     style="border-radius: 20px 20px 0 0; padding: 20px;">
                     <h5 class="modal-title fw-bold" id="modalPassagemLabel"
-                        style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #1e3a5f;">EM MANUTENÇÃO</h5>
+                        style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #1e3a5f;">EM DESENVOLVIMENTO</h5>
                 </div>
                 <div class="modal-body p-4 text-center"
                     style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; line-height: 1.6; color: #4a5c70;">
@@ -1371,7 +1371,7 @@
                 <div class="modal-header border-0 bg-light text-dark"
                     style="border-radius: 20px 20px 0 0; padding: 20px;">
                     <h5 class="modal-title fw-bold" id="modalTermoLabel"
-                        style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #1e3a5f;">EM MANUTENÇÃO</h5>
+                        style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #1e3a5f;">EM DESENVOLVIMENTO</h5>
                 </div>
                 <div class="modal-body p-4 text-center"
                     style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; line-height: 1.6; color: #4a5c70;">

@@ -1035,6 +1035,15 @@ h6 {
     transform: translateX(2px);
 }
 
+.popover-option-btn:disabled,
+.popover-option-btn.disabled {
+    opacity: 0.45;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    transform: none !important;
+    background-color: transparent !important;
+}
+
 /* --- Sistema de Transição de Páginas (Fade + Zoom) --- */
 .container-paginas {
     display: grid;
