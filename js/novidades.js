@@ -28,7 +28,6 @@ let novidadeAtual = 0;
 let contagemPassagemId = null;
 let novidadeVista = true; // Sem acesso ao localStorage, a janela não abre sozinha toda vez
 let novidadePlantao = ''; // Plantão em que a janela foi conferida pela última vez
-let novidadeRepetir = false; // "Mostrar pro próximo": fecha sem marcar como vista
 
 // Identifica o plantão no horário de Maceió, por exemplo 2026-12-23-N
 function plantaoDaNovidade() {
@@ -85,7 +84,6 @@ function atualizarContagemPassagem() {
     document.querySelector('.contagem-menu').hidden = !contando;
     document.getElementById('card-passagem-contagem').hidden = !contando;
     document.getElementById('card-passagem-turno').hidden = !liberada;
-    document.getElementById('novidade-proximo').hidden = liberada;
     document.getElementById('novidade-experimentar').textContent = liberada ? 'Experimentar' : 'Fechar';
     document.getElementById('menu-passagem').title = contando ? 'Libera dia 25/12 às 18h50' : '';
     document.querySelectorAll('#menu-passagem, .card-passagem-menu').forEach(el => {
@@ -247,7 +245,6 @@ function iniciarClipesNovidade() {
 }
 
 function abrirNovidade() {
-    novidadeRepetir = false;
     montarNovidade();
     const modal = document.getElementById('modal-novidade');
     modal.classList.add('com-recado');
@@ -270,7 +267,6 @@ document.addEventListener('DOMContentLoaded', () => {
         atualizarContagemPassagem();
         subirMenuPassagem(true);
         document.querySelectorAll('#novidade-palco video').forEach(video => video.pause());
-        if (novidadeRepetir) return;
         try {
             localStorage.setItem(NOVIDADE_CHAVE, plantaoDaNovidade());
         } catch (e) {
