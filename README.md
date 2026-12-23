@@ -12,6 +12,8 @@ O sistema **Termos 24H** foi desenvolvido para otimizar esse processo e reduzir 
 
 O sistema está hospedado no **GitHub Pages** e pode ser acessado diretamente de qualquer computador da recepção:
 
+**[felipemarquesx.github.io/Termos-24H](https://felipemarquesx.github.io/Termos-24H/)**
+
 ## O que o projeto faz
 
 1. **Preenchimento Automatizado de PDFs**  
