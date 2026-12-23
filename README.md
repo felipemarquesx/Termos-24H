@@ -38,7 +38,17 @@ O sistema está hospedado no **GitHub Pages** e pode ser acessado diretamente de
 8. **Sistema de Escala Diária de Plantonistas**  
    Estrutura completa para o gerenciamento e preenchimento visual das escalas diárias dos médicos e recepcionistas do plantão. O operador conta com uma prancheta de visualização dinâmica com hotspots clicáveis vinculados a um formulário inteligente passo a passo. O sistema realiza o preenchimento em tempo real e permite a exportação do arquivo finalizado em formatos PDF e JPG com nomenclatura automatizada e temporal.
 
-9. **Modo Escuro Global**  
+9. **Passagem de Plantão Digital**  
+   Módulo dedicado ao registro formal do que está ficando para o próximo plantão. O operador digita diretamente sobre a folha oficial, com a mesma tipografia do documento impresso, e aciona a **impressão direta** via iframe oculto com um clique, como nas guias SADT. Principais recursos:
+   - **Integração com a Escala Diária** — A lupa ao lado da folha preenche automaticamente a equipe do turno que está saindo. Todos os campos também aceitam digitação manual.
+   - **Dois turnos** — A folha se adapta ao turno selecionado: na manhã exibe três clínicos; na noite, entram **Raio-X**, **Caixa** e **Imobilização**.
+   - **Data e hora automáticas** — São preenchidas ao abrir a tela e atualizadas no momento exato da impressão.
+   - **Objetos e pendências** — Marcação de SIM/NÃO com um clique e seletor de status (**Tudo OK** ou **Em Análise**) para exames laboratoriais, exames de imagem e procedimentos.
+
+10. **Aviso de Uso Exclusivo em Computador**  
+   Ao detectar o acesso por celular, o sistema exibe apenas um aviso orientando a abertura em um computador, já que os fluxos de preenchimento e impressão foram projetados para os monitores da recepção.
+
+11. **Modo Escuro Global**  
    Mecanismo de alternância de tema integrado à barra lateral esquerda (botão de controle minimalista). Quando ativo, escurece todos os painéis, caixas de digitação, tabelas de controle e inverte as cores do canvas de visualização do PDF da escala diária para garantir o conforto visual da equipe durante os plantões noturnos.
 
 ## Evolução Recente: Antes vs. Depois
@@ -54,6 +64,7 @@ Para elevar a experiência do usuário e garantir conformidade rígida de segura
 | **Ergonomia e Área de Trabalho** | O botão de cópia rápida do FUSEX ocupava um espaço gigante no rodapé, mudando o layout e forçando o operador a scrollar a tela constantemente. | **Foco e Ergonomia!** Os 4 campos necessários para cópia foram agrupados lado a lado no início. O botão de copiar dados retornou ao cabeçalho em tamanho discreto, destravando e mudando de cor dinamicamente com base nas validações. |
 | **Limite de Digitação** | Campos de data e hora do atendimento permitiam digitação infinita de caracteres, desconfigurando os PDFs finais. | **Travas de Comprimento e Máscara!** Inclusão de `maxlength` rígido (10 para data, 5 para hora) combinados com máscara automática de hora no JS (insere `:` automaticamente ao digitar). |
 | **Responsividade Vertical** | O Dashboard inicial exigia barra de rolagem vertical em monitores antigos ou telas menores como 1366x768. | **Compactação Responsiva sem Scroll!** Media queries baseadas na altura do monitor encolhem os ícones e margens de forma inteligente para que o painel principal caiba 100% na tela de qualquer monitor sem barra de rolagem. |
+| **Passagem de Plantão** | O módulo aparecia no painel apenas como *"Em Desenvolvimento"*, sem uso disponível para a recepção. | **Folha Digital Integrada!** Preenchimento sobre o documento oficial, equipe importada da Escala Diária, folha específica para a noite e impressão direta com data e hora do momento. |
 
 ### Comparação Visual de Telas (Antes vs. Depois)
 #### 1. Painel de Controle (Dashboard)
@@ -86,6 +97,13 @@ Para elevar a experiência do usuário e garantir conformidade rígida de segura
 
 ![Guias de Internação](assets/screenshots/PageInternacao.png)
 
+#### 7. Passagem de Plantão (Nova Funcionalidade)
+*A folha se adapta ao turno: à noite, entram Raio-X, Caixa e Imobilização.*
+
+| Turno da Manhã | Turno da Noite |
+| :---: | :---: |
+| ![Passagem de Plantão Manhã](assets/screenshots/PagePassagemPlantao.png) | ![Passagem de Plantão Noite](assets/screenshots/PagePassagemPlantaoNoite.png) |
+
 ## Tecnologias Utilizadas
 
 - **PDF24 Toolbox** — Ferramenta utilizada para criar e configurar os campos editáveis (formulários interativos) nos PDFs oficiais.
@@ -106,6 +124,7 @@ O sistema foi projetado para garantir a privacidade dos dados sensíveis dos pac
 - **Sem banco de dados** — Nenhum dado é enviado ou armazenado em servidor.
 - **Memória volátil** — Toda geração de PDF acontece apenas na memória do navegador.
 - **Sem localStorage clínico** — Os dados são descartados assim que a página é recarregada ou o atendimento é concluído.
+- **Passagem de plantão sem gravação** — O conteúdo digitado na folha não é salvo e é descartado ao recarregar ou fechar a página.
 - **Criptografia HTTPS de ponta a ponta** — A integração de e-mail e comunicação com o Webmail é feita exclusivamente através do protocolo seguro HTTPS.
 
 ## Estrutura do Projeto
@@ -119,9 +138,13 @@ termos-24h/
 │   ├── core.js         # Gerenciamento central do aplicativo (SPA, relógio, lembretes de escala, tema global)
 │   ├── escala_diaria.js # Lógica de hotspots, formulário passo a passo, renderização e download da escala diária
 │   ├── guias_medicas.js # Validação, máscaras de inputs e preenchimento de guias de internação, OPME e SADT
+│   ├── novidades.js    # Apresentação de módulos novos do sistema
+│   ├── passagem_plantao.js # Digitação sobre a folha, integração com a escala e PDF da passagem de plantão
 │   └── termos_militares.js # Preenchimento, checklist e exportação de termos militares (FUSEX/FUSMA)
 └── assets/
     ├── escala_diaria/  # Imagens de turno, template PDF e PDFs de visualização
+    ├── novidades/      # Clipes de demonstração dos módulos
+    ├── passagem_plantao/ # Modelo oficial PDF da passagem de plantão
     ├── fusma/          # Capa FUSMA.jpg, favicon FusmaPage.png e template termo_fusma_preenchivel.pdf
     ├── fusex/          # Capa FUSEX.jpg, favicon FusexPage.png e template termo_fusex_preenchivel.pdf
     ├── guias_opme/     # Templates oficiais PDF das guias OPME por operadora
@@ -176,6 +199,11 @@ HOSPITAL SANTA CASA DE MISERICORDIA DE MACEIÓ
 ### Página de Guias de Internação (Nova Funcionalidade!)
 
 ![Página de Guias de Internação](assets/screenshots/PageInternacao.png)
+
+### Página de Passagem de Plantão (Nova Funcionalidade!)
+
+![Página de Passagem de Plantão](assets/screenshots/PagePassagemPlantao.png)
+
 ---
 
 *Ferramenta desenvolvida para uso interno no Setor de Emergência 24H, com foco na otimização de processos e na proteção de dados sensíveis.*
