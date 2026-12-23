@@ -66,6 +66,9 @@ function mudarTela(deId, paraId) {
         if (typeof inicializarEscalaDiaria === 'function') {
             inicializarEscalaDiaria();
         }
+    } else if (paraId === 'tela-passagem-plantao') {
+        atualizarAbaNavegador('Passagem de Plantão', './assets/Initial.png');
+        inicializarPassagemPlantao();
     }
 
     // Se estiver saindo da tela SADT, limpa os campos para o próximo uso
@@ -102,7 +105,7 @@ function mudarTela(deId, paraId) {
     atualizarActiveSidebar(paraId);
 
     // Força qualquer outra tela concorrente (fantasmas) a ficar escondida imediatamente
-    const todasTelas = ['tela-menu-principal', 'tela-selecao-termos', 'tela-sadt', 'tela-formulario', 'tela-guias-internacao', 'tela-escala-diaria'];
+    const todasTelas = ['tela-menu-principal', 'tela-selecao-termos', 'tela-sadt', 'tela-formulario', 'tela-guias-internacao', 'tela-escala-diaria', 'tela-passagem-plantao'];
     todasTelas.forEach(id => {
         if (id !== paraId && id !== deId) {
             const el = document.getElementById(id);
@@ -133,8 +136,11 @@ function mudarTela(deId, paraId) {
 
 // --- Navegação Sidebar ---
 function navegarMenu(paraId) {
+    // Fechada até o lançamento
+    if (paraId === 'tela-passagem-plantao' && !passagemLiberada()) return;
+
     // Descobre qual tela está visível atualmente
-    const telas = ['tela-menu-principal', 'tela-selecao-termos', 'tela-sadt', 'tela-formulario', 'tela-guias-internacao', 'tela-escala-diaria'];
+    const telas = ['tela-menu-principal', 'tela-selecao-termos', 'tela-sadt', 'tela-formulario', 'tela-guias-internacao', 'tela-escala-diaria', 'tela-passagem-plantao'];
     let deId = '';
     
     telas.forEach(id => {
@@ -157,7 +163,8 @@ function atualizarActiveSidebar(telaAtivaId) {
         'tela-selecao-termos': 'menu-termos',
         'tela-formulario': 'menu-termos', // Ativa "Termos Militares" quando preenchendo FUSMA/FUSEX
         'tela-guias-internacao': 'menu-internacao',
-        'tela-escala-diaria': 'menu-escala'
+        'tela-escala-diaria': 'menu-escala',
+        'tela-passagem-plantao': 'menu-passagem'
     };
 
     const activeMenuId = mapa[telaAtivaId];

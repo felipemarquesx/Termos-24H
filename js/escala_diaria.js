@@ -19,6 +19,15 @@ try {
             escalaDados = JSON.parse(dadosSalvos);
         }
     } else {
+        // A equipe da noite só passa o plantão às 7h do dia seguinte: guarda os nomes dela antes da purga
+        const ontem = new Date();
+        ontem.setDate(ontem.getDate() - 1);
+        const dadosAntigos = localStorage.getItem('escala_diaria_dados');
+        if (dadosAntigos && dataSalva === ontem.toDateString()) {
+            const noite = Object.fromEntries(Object.entries(JSON.parse(dadosAntigos)).filter(([id]) => id.endsWith('N')));
+            localStorage.setItem('escala_diaria_noite_anterior', JSON.stringify({ data: dataSalva, dados: noite }));
+        }
+
         // Mudança de data ou primeiro acesso: purga os registros do dia anterior
         localStorage.removeItem('escala_diaria_dados');
         localStorage.removeItem('escala_diaria_data_salvamento');
@@ -27,6 +36,21 @@ try {
 } catch (e) {
     console.warn("Erro ao carregar dados da escala do localStorage:", e);
 }
+
+// Equipe da noite de ontem, usada na passagem de plantão da manhã (null se não houver)
+function obterNoiteAnteriorEscala() {
+    try {
+        const ontem = new Date();
+        ontem.setDate(ontem.getDate() - 1);
+        const salva = JSON.parse(localStorage.getItem('escala_diaria_noite_anterior'));
+        if (salva && salva.data === ontem.toDateString()) return salva.dados;
+        localStorage.removeItem('escala_diaria_noite_anterior');
+    } catch (e) {
+        console.warn("Erro ao ler a equipe da noite anterior:", e);
+    }
+    return null;
+}
+obterNoiteAnteriorEscala(); // Descarta na abertura o que já passou de um dia
 
 // Banco de dados dinâmico de sugestões de profissionais (salvo localmente no navegador)
 let profissionaisCadastrados = {
@@ -1067,7 +1091,8 @@ function limparEscalaDiaria() {
         localStorage.removeItem('escala_diaria_dados');
         localStorage.removeItem('escala_diaria_data_salvamento');
         localStorage.removeItem('escala_diaria_persistir_ativo');
-        
+        localStorage.removeItem('escala_diaria_noite_anterior');
+
         const btnPersistir = document.getElementById('btn-persistir-escala');
         if (btnPersistir) {
             btnPersistir.classList.remove('salvo');

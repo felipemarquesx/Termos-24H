@@ -11,14 +11,24 @@
     <link href="vendor/bootstrap.min.css" rel="stylesheet">
     <!-- --- CDN dos Ícones do Bootstrap --- -->
     <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261223">
     <!-- --- CDN da Biblioteca PDF-Lib --- -->
     <script src="vendor/pdf-lib.min.js"></script>
     <!-- --- CDN do PDF.js para renderizar PDF no Canvas --- -->
     <script src="vendor/pdf.min.js"></script>
+    <!-- Celular: o sistema é só para computador, então mostra apenas o aviso -->
+    <script>
+        if (/iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent)) document.documentElement.classList.add('no-celular');
+    </script>
 </head>
 
 <body class="bg-light">
+    <main class="aviso-celular">
+        <i class="bi bi-pc-display"></i>
+        <h1>Somente para computador</h1>
+        <p>O Termos 24H não tem versão para celular. Abra o sistema em um computador.</p>
+    </main>
+
 
     <!-- --- Layout Central do Sistema (Sidebar + Conteúdo Principal) --- -->
     <div class="layout-sistema">
@@ -54,10 +64,11 @@
 
                 <div class="menu-divider"></div>
 
-                <a href="#" id="menu-passagem" class="menu-item" onclick="return false;" style="cursor: default;" title="Em desenvolvimento">
+                <a href="#" id="menu-passagem" class="menu-item" onclick="navegarMenu('tela-passagem-plantao')">
                     <i class="bi bi-arrow-left-right"></i>
-                    <span>Passagem de Plantão</span>
-                    <span class="badge bg-warning text-dark ms-auto" style="font-size: 0.6rem; padding: 3px 6px; border-radius: 4px; font-weight: 700;">Desenvolvimento</span>
+                    <span class="menu-passagem-nome">Passagem de Plantão</span>
+                    <span class="selo-menu" id="menu-passagem-selo" hidden>Desenvolvimento</span>
+                    <span class="contagem-passagem selo-menu contagem-menu" hidden></span>
                 </a>
 
                 <a href="#" class="menu-item" data-bs-toggle="modal" data-bs-target="#modal-adendos">
@@ -185,16 +196,20 @@
                             </div>
                         </div>
 
-                        <!-- Card Passagem de Plantão (Em Desenvolvimento) -->
+                        <!-- Card Passagem de Plantão -->
                         <div class="col-12 col-md-4 d-flex align-items-stretch justify-content-center">
-                            <div class="card-opcao card-passagem-menu text-center w-100 h-100 d-flex flex-column justify-content-between" style="cursor: default;" title="Em desenvolvimento" onclick="event.stopPropagation(); return false;">
+                            <div class="card-opcao card-passagem-menu text-center w-100 h-100 d-flex flex-column justify-content-between" onclick="navegarMenu('tela-passagem-plantao')">
                                 <div class="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100">
-                                    <span class="text-warning fw-bold mb-1 d-flex align-items-center gap-1" style="font-size: 0.68rem; letter-spacing: 0.5px; color: #f59e0b !important;">
-                                        <i class="bi bi-wrench-adjustable" style="font-size: 0.75rem;"></i> EM DESENVOLVIMENTO
+                                    <span class="sub-forca mb-1" id="card-passagem-turno">Troca de Turno</span>
+                                    <span class="contagem-card mb-1" id="card-passagem-selo" hidden>
+                                        <i class="bi bi-wrench-adjustable"></i> EM DESENVOLVIMENTO
+                                    </span>
+                                    <span class="contagem-card mb-1" id="card-passagem-contagem" hidden>
+                                        <i class="bi bi-hourglass-split"></i> LIBERA EM <span class="contagem-passagem"></span>
                                     </span>
                                     <h2 class="mb-2 fw-bold">PASSAGEM DE PLANTÃO</h2>
                                     <div class="menu-icon-wrapper my-2">
-                                        <i class="bi bi-arrow-left-right text-secondary"></i>
+                                        <i class="bi bi-arrow-left-right" style="color: #8b5cf6;"></i>
                                     </div>
                                 </div>
                                 <div class="w-100 pt-2">
@@ -1081,6 +1096,76 @@
             </div>
 
             <!-- ========================================================================== -->
+            <!-- TELA 7: PASSAGEM DE PLANTÃO (DIGITAÇÃO DIRETA NA FOLHA)                    -->
+            <!-- ========================================================================== -->
+            <div id="tela-passagem-plantao" class="tela-app escondida" style="display: none; padding: 0 0 24px 0;">
+                <div class="card shadow border-0" style="border-radius: 20px;">
+                    <div class="card-body p-4">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+                            <div class="d-flex align-items-center gap-3">
+                                <button type="button" class="btn btn-link text-secondary p-0 me-1"
+                                    onclick="mudarTela('tela-passagem-plantao', 'tela-menu-principal')"
+                                    style="font-size: 1.8rem; text-decoration: none; line-height: 1;"
+                                    title="Voltar ao início">
+                                    <i class="bi bi-arrow-left-circle-fill text-secondary hover-primary"></i>
+                                </button>
+                                <div>
+                                    <h4 class="fw-bold mb-0 text-primary" style="font-family: 'Outfit', sans-serif;">
+                                        PASSAGEM DE PLANTÃO</h4>
+                                    <small class="text-muted">Clique na folha e digite. Nada fica salvo no computador.</small>
+                                </div>
+                            </div>
+                            <!-- Mesmos botões do cabeçalho da Escala Diária -->
+                            <div class="d-flex align-items-center gap-2 position-relative">
+                                <button type="button" id="btn-passagem-limpar" class="btn-cabecalho-limpar"
+                                    onclick="alternarPopoverLimparPassagem()" title="Limpar a passagem de plantão"
+                                    aria-label="Limpar a passagem de plantão">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                                <div id="passagem-popover-limpar" class="popover-confirmacao-escala" hidden>
+                                    <div class="popover-arrow" style="right: 57px;"></div>
+                                    <div class="popover-title">Limpar passagem?</div>
+                                    <div class="popover-subtitle mb-2" style="font-size: 0.72rem; color: #64748b;">
+                                        Exclusão não poderá ser desfeita</div>
+                                    <div class="popover-actions">
+                                        <button type="button" class="btn-confirmar-sim-popover" onclick="limparPassagem()">Sim, excluir</button>
+                                        <button type="button" class="btn-confirmar-nao-popover" onclick="alternarPopoverLimparPassagem(false)">Cancelar</button>
+                                    </div>
+                                </div>
+                                <button type="button" id="btn-passagem-imprimir" class="btn-persistir salvo" onclick="imprimirPassagem()"
+                                    title="Imprimir" aria-label="Imprimir a passagem de plantão">
+                                    <i class="bi bi-printer-fill icon-check"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="passagem-area">
+                            <div class="passagem-folha">
+                                <canvas id="passagem-canvas"></canvas>
+                                <div id="passagem-campos" class="passagem-campos"></div>
+                            </div>
+                            <!-- Puxar a equipe da Escala Diária: a lupa escolhe o turno sozinha -->
+                            <div class="passagem-lateral">
+                                <button type="button" class="passagem-lupa" onclick="puxarEscalaParaPassagem()"
+                                    title="Puxar a equipe da Escala Diária" aria-label="Puxar a equipe da Escala Diária">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                                <button type="button" class="btn-turno-img" data-turno="manha" data-sufixo="M"
+                                    onclick="puxarEscalaParaPassagem('M')" title="Puxar equipe da manhã">
+                                    <img src="assets/escala_diaria/sun.png" alt="Puxar equipe da manhã">
+                                </button>
+                                <button type="button" class="btn-turno-img" data-turno="noite" data-sufixo="N"
+                                    onclick="puxarEscalaParaPassagem('N')" title="Puxar equipe da noite">
+                                    <img src="assets/escala_diaria/moon.png" alt="Puxar equipe da noite">
+                                </button>
+                            </div>
+                        </div>
+                        <div id="passagem-listas"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================================== -->
             <!-- TELA 6: ESCALA DIÁRIA DE PLANTONISTAS (DASHBOARD INTERATIVO)              -->
             <!-- ========================================================================== -->
             <div id="tela-escala-diaria" class="tela-app escondida" style="display: none; padding: 0 0 24px 0;">
@@ -1271,6 +1356,46 @@
     </main>
     </div>
 
+    <!-- Modal Novidade: clipes curtos mostrando a Passagem de Plantão -->
+    <div class="modal fade modal-novidade" id="modal-novidade" tabindex="-1" aria-labelledby="novidade-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="novidade-topo">
+                    <span class="novidade-selo"><i class="bi bi-stars"></i> NOVIDADE</span>
+                    <span class="novidade-nome">Passagem de Plantão</span>
+                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="novidade-recado" id="novidade-recado">
+                    <i class="bi bi-gift-fill"></i>
+                    <h2>Obrigado, recepção!</h2>
+                    <p>Vocês abraçaram este projeto,<br>e é o uso de vocês, em todos os plantões, que dá valor a ele.</p>
+                    <p>Este ano foi muito bacana,<br>e o ano que vem vai ser melhor ainda!</p>
+                    <p class="novidade-presente">E eu tenho um presente de Natal para vocês!</p>
+                    <span class="novidade-assinatura">Felipe Marques</span>
+                    <button type="button" class="btn btn-primary novidade-acao" onclick="iniciarClipesNovidade()">Ver a novidade</button>
+                </div>
+                <div class="novidade-quadro">
+                    <div class="novidade-palco" id="novidade-palco"></div>
+                    <button type="button" class="novidade-seta" id="novidade-voltar" onclick="mudarParteNovidade(-1)"
+                        title="Voltar" aria-label="Voltar"><i class="bi bi-chevron-left"></i></button>
+                    <button type="button" class="novidade-seta" id="novidade-avancar" onclick="mudarParteNovidade(1)"
+                        title="Avançar" aria-label="Avançar"><i class="bi bi-chevron-right"></i></button>
+                </div>
+                <div class="novidade-barras" id="novidade-barras"></div>
+                <div class="novidade-rodape">
+                    <div class="novidade-legenda" id="novidade-legenda" aria-live="polite">
+                        <h5 id="novidade-titulo"></h5>
+                        <p id="novidade-texto"></p>
+                    </div>
+                    <button type="button" class="btn btn-outline-primary novidade-acao ms-auto" id="novidade-proximo" data-bs-dismiss="modal"
+                        onclick="novidadeRepetir = true" title="A janela aparece de novo na próxima vez que abrirem o site">Mostrar pro próximo</button>
+                    <button type="button" class="btn btn-primary novidade-acao" id="novidade-experimentar" data-bs-dismiss="modal"
+                        onclick="if (passagemLiberada()) navegarMenu('tela-passagem-plantao')">Experimentar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Adendos: Informações Legais e Privacidade -->
     <div class="modal fade" id="modal-adendos" tabindex="-1" aria-labelledby="modalAdendosLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-md">
@@ -1341,28 +1466,6 @@
         </div>
     </div>
 
-    <!-- Modal Passagem de Plantão: Em Manutenção -->
-    <div class="modal fade" id="modal-passagem-manutencao" tabindex="-1" aria-labelledby="modalPassagemLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content shadow-lg border-0" style="border-radius: 20px;">
-                <div class="modal-header border-0 bg-light text-dark"
-                    style="border-radius: 20px 20px 0 0; padding: 20px;">
-                    <h5 class="modal-title fw-bold" id="modalPassagemLabel"
-                        style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #1e3a5f;">EM DESENVOLVIMENTO</h5>
-                </div>
-                <div class="modal-body p-4 text-center"
-                    style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; line-height: 1.6; color: #4a5c70;">
-                    <i class="bi bi-wrench-adjustable text-warning display-4 mb-3 d-block"></i>
-                    <p class="mb-3 fw-bold text-dark" style="font-size: 1rem;">Funcionalidade em Desenvolvimento</p>
-                    <p class="mb-0">A funcionalidade de <strong>Passagem de Plantão</strong> está sendo desenvolvida e trará uma <strong>nova forma ágil e veloz de preencher de forma formalizada</strong> o que está ficando para o próximo plantão de plantonistas!</p>
-                </div>
-                <div class="modal-footer border-0 p-3" style="background-color: #f8f9fa; border-radius: 0 0 20px 20px;">
-                    <button type="button" class="btn btn-secondary w-100 py-2" data-bs-dismiss="modal"
-                        style="border-radius: 10px; font-size: 0.85rem;">Entendido</button>
-                </div>
-            </div>
-        </div>
     <!-- Modal Termo Cirúrgico / Impressão Combinada: Em Manutenção -->
     <div class="modal fade" id="modal-termo-manutencao" tabindex="-1" aria-labelledby="modalTermoLabel"
         aria-hidden="true">
@@ -1388,10 +1491,12 @@
     </div>
     <script src="vendor/bootstrap.bundle.min.js"></script>
     <!-- --- Scripts do Sistema Modularizados (Ordem Sequencial de Escopo) --- -->
-    <script src="js/core.js"></script>
-    <script src="js/termos_militares.js"></script>
-    <script src="js/guias_medicas.js"></script>
-    <script src="js/escala_diaria.js"></script>
+    <script src="js/core.js?v=20261223"></script>
+    <script src="js/termos_militares.js?v=20261223"></script>
+    <script src="js/guias_medicas.js?v=20261223"></script>
+    <script src="js/escala_diaria.js?v=20261223"></script>
+    <script src="js/passagem_plantao.js?v=20261223"></script>
+    <script src="js/novidades.js?v=20261223"></script>
 </body>
 
 </html>
