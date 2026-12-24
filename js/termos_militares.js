@@ -716,6 +716,17 @@ function atualizarConformidadeFormulario() {
 configurarMonitoramentoConformidade();
 
 // --- Processamento de Cópia FUSEX ---
+// Saudação conforme a hora do atendimento; sem hora válida no campo, usa a hora do computador
+function obterSaudacaoFUSEX() {
+    const input = document.getElementById('hora_atendimento');
+    const preenchida = input && input.value.trim() ? (input.getAttribute('data-raw') || input.value.trim()) : '';
+    const agora = `${String(new Date().getHours()).padStart(2, '0')}:00`;
+    const periodo = obterPeriodoDia(/^([01]\d|2[0-3]):[0-5]\d$/.test(preenchida) ? preenchida : agora);
+    if (periodo === 'Manhã') return 'Bom dia!';
+    if (periodo === 'Tarde') return 'Boa tarde!';
+    return 'Boa noite!';
+}
+
 // Formatação e exportação dos dados de identificação para a área de transferência
 function copiarDadosWhatsAppFUSEX() {
     const nome = document.getElementById('nome_paciente').value.trim();
@@ -729,12 +740,13 @@ function copiarDadosWhatsAppFUSEX() {
         return;
     }
 
-    const mensagemWhatsApp = `*Solicitação de senha (GE) - FUSEX*\n\n` +
+    const mensagemWhatsApp = `${obterSaudacaoFUSEX()}\n\n` +
+        `*Solicitação de senha (GE) - FUSEX*\n\n` +
         `• *Nome completo:* ${nome}\n` +
         `• *Data de nascimento:* ${nascimento}\n` +
         `• *Prec-CP:* ${precCp}\n` +
-        `• *Especialidade:* ${especialidade}\n` +
-        `• *Nome do militar autorizador por favor?* `;
+        `• *Especialidade:* ${especialidade}\n\n` +
+        `Militar, qual seu nome, por favor?`;
 
     navigator.clipboard.writeText(mensagemWhatsApp).then(() => {
         exibirToastWhatsApp();
