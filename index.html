@@ -11,7 +11,7 @@
     <link href="vendor/bootstrap.min.css" rel="stylesheet">
     <!-- --- CDN dos Ícones do Bootstrap --- -->
     <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css?v=20261224">
+    <link rel="stylesheet" href="style.css?v=20261225b">
     <!-- --- CDN da Biblioteca PDF-Lib --- -->
     <script src="vendor/pdf-lib.min.js"></script>
     <!-- --- CDN do PDF.js para renderizar PDF no Canvas --- -->
@@ -1117,6 +1117,10 @@
                             </div>
                             <!-- Mesmos botões do cabeçalho da Escala Diária -->
                             <div class="d-flex align-items-center gap-2 position-relative">
+                                <button type="button" id="btn-passagem-versao" class="btn-versao-passagem"
+                                    onclick="trocarVersaoPassagem()" title="Trocar o modelo da folha">
+                                    <i class="bi bi-arrow-repeat"></i> <span id="passagem-versao-nome">Versão legada</span>
+                                </button>
                                 <button type="button" id="btn-passagem-limpar" class="btn-cabecalho-limpar"
                                     onclick="alternarPopoverLimparPassagem()" title="Limpar a passagem de plantão"
                                     aria-label="Limpar a passagem de plantão">
@@ -1150,9 +1154,9 @@
                                     title="Puxar a equipe da Escala Diária" aria-label="Puxar a equipe da Escala Diária">
                                     <i class="bi bi-search"></i>
                                 </button>
-                                <button type="button" class="btn-turno-img" data-turno="manha" data-sufixo="M"
-                                    onclick="puxarEscalaParaPassagem('M')" title="Puxar equipe da manhã">
-                                    <img src="assets/escala_diaria/sun.png" alt="Puxar equipe da manhã">
+                                <button type="button" class="btn-turno-img" data-turno="tarde" data-sufixo="T"
+                                    onclick="puxarEscalaParaPassagem('T')" title="Puxar equipe da tarde">
+                                    <img src="assets/escala_diaria/sun_tarde.png" alt="Puxar equipe da tarde">
                                 </button>
                                 <button type="button" class="btn-turno-img" data-turno="noite" data-sufixo="N"
                                     onclick="puxarEscalaParaPassagem('N')" title="Puxar equipe da noite">
@@ -1489,12 +1493,12 @@
     </div>
     <script src="vendor/bootstrap.bundle.min.js"></script>
     <!-- --- Scripts do Sistema Modularizados (Ordem Sequencial de Escopo) --- -->
-    <script src="js/core.js?v=20261224"></script>
-    <script src="js/termos_militares.js?v=20261224"></script>
-    <script src="js/guias_medicas.js?v=20261224"></script>
-    <script src="js/escala_diaria.js?v=20261224"></script>
-    <script src="js/passagem_plantao.js?v=20261224"></script>
-    <script src="js/novidades.js?v=20261224"></script>
+    <script src="js/core.js?v=20261225b"></script>
+    <script src="js/termos_militares.js?v=20261225b"></script>
+    <script src="js/guias_medicas.js?v=20261225b"></script>
+    <script src="js/escala_diaria.js?v=20261225b"></script>
+    <script src="js/passagem_plantao.js?v=20261225b"></script>
+    <script src="js/novidades.js?v=20261225b"></script>
 </body>
 
 </html>

@@ -1,0 +1,11 @@
+FonteLegada.ttf
+
+Fonte derivada da "Tahoma Bold" do projeto Wine (https://www.winehq.org),
+Copyright (c) 2004 Larry Snyder, baseada na Bitstream Vera Sans,
+Copyright (c) 2003 Bitstream, Inc.
+
+Distribuida sob a GNU Lesser General Public License, versao 2.1 ou posterior:
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+Alteracoes: renomeada, reduzida aos caracteres do portugues, com tracos mais
+grossos e altura de linha ajustada para a folha da passagem de plantao.
