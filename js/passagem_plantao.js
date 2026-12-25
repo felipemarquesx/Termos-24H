@@ -52,9 +52,8 @@ const PASSAGEM_CAMPOS = [
     { id: 'movdoc', label: 'Movdoc', x: 159.5, y: 519.75, w: 375.25, doisPontos: 157.8, h: 16.25 }
 ];
 
-// Turnos da passagem e o sufixo deles na Escala Diária. Às 19h quem sai é a equipe
-// da tarde e às 7h a da noite: a coluna da manhã não entra na passagem
-const PASSAGEM_TURNOS = { T: 'tarde', N: 'noite' };
+// Turnos da passagem, pelo sufixo deles na Escala Diária: 'T' (tarde) e 'N' (noite).
+// Às 19h quem sai é a equipe da tarde e às 7h a da noite: a coluna da manhã não entra
 
 // À noite a equipe é menor: estas células trocam o rótulo impresso por outra função
 const PASSAGEM_CELULAS_NOITE = {
@@ -157,7 +156,7 @@ const PASSAGEM_VERSOES = {
         embutirFonte: async doc => doc.embedFont(PDFLib.StandardFonts.TimesRomanBold)
     },
     legada: {
-        url: 'assets/passagem_plantao/PassagemPlantaoLegada.pdf', largura: 595.28, altura: 841.89, bordaDireita: 541.89,
+        url: 'assets/passagem_plantao/PassagemPlantaoLegada.pdf?v=2', largura: 595.28, altura: 841.89, bordaDireita: 541.89,
         fonte: 10, meiaMaiuscula: 0.3635, // Tahoma negrito, tamanho 10
         campos: PASSAGEM_CAMPOS_LEGADA, objetos: PASSAGEM_OBJETOS_LEGADA,
         descricao: { id: 'descricao', label: 'Descrição do plantão e intercorrências', x: 53.39, y: 593.34, w: 488.5, centro: true, linhas: 11, alturaLinha: 17.841 },
@@ -247,6 +246,8 @@ function exibirFolhaPassagem(folha, { fonte, fundo }) {
     moldura.style.setProperty('--folha-altura', folha.altura);
     moldura.style.setProperty('--folha-fonte', folha.fonte);
     moldura.style.setProperty('--folha-linha', folha.descricao.alturaLinha);
+    // Os ícones trocam o formato da folha; a legada é igual nos dois turnos e fica só com a lupa
+    document.querySelectorAll('.passagem-lateral .btn-turno-img').forEach(botao => botao.hidden = legada);
     passagemEl('versao-nome').textContent = legada ? 'Nova versão' : 'Versão legada';
     criarCamposPassagem();
 }
@@ -615,16 +616,7 @@ function puxarEscalaParaPassagem(turno = turnoSaindoPassagem()) {
     if (!passagemFonte || !passagemEl('data')) return;
     definirTurnoPassagem(turno);
 
-    const temNomes = equipe => equipe.some(grupo => grupo.nomes.length);
     const equipe = equipeDaEscala(turno);
-    if (!temNomes(equipe)) {
-        const outro = turno === 'T' ? 'N' : 'T';
-        avisoPassagem(`A Escala Diária está sem nomes no turno da ${PASSAGEM_TURNOS[turno]}. ` + (temNomes(equipeDaEscala(outro))
-            ? `Só tem no da ${PASSAGEM_TURNOS[outro]}.`
-            : 'Preencha a escala primeiro.'), true);
-        return;
-    }
-
     equipe.forEach(({ para, nomes }) => {
         const lacunas = distribuirEquipePassagem(nomes, para.length);
         para.forEach((id, indice) => {
@@ -641,7 +633,6 @@ function puxarEscalaParaPassagem(turno = turnoSaindoPassagem()) {
         });
     });
     revelarEquipePassagem(equipe.flatMap(grupo => grupo.para));
-    avisoPassagem(`Equipe da ${PASSAGEM_TURNOS[turno]} preenchida. Confira os nomes.`);
 }
 
 // --- Limpeza ---

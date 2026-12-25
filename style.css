@@ -3502,6 +3502,11 @@ select.passagem-campo option {
     font-size: calc(var(--folha-fonte) * var(--pt));
 }
 
+/* A versão legada não usa os ícones de turno */
+.passagem-lateral .btn-turno-img[hidden] {
+    display: none;
+}
+
 /* A letra legada já tem as maiúsculas no centro da linha */
 .passagem-folha.legada .passagem-campo,
 .passagem-folha.legada .passagem-marcacao {
