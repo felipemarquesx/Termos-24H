@@ -42,8 +42,10 @@ O sistema está hospedado no **GitHub Pages** e pode ser acessado diretamente de
 
 9. **Passagem de Plantão Digital**  
    Módulo dedicado ao registro formal do que está ficando para o próximo plantão. O operador digita diretamente sobre a folha oficial, com a mesma tipografia do documento impresso, e aciona a **impressão direta** via iframe oculto com um clique, como nas guias SADT. Principais recursos:
-   - **Integração com a Escala Diária** — A lupa ao lado da folha preenche automaticamente a equipe do turno que está saindo. Todos os campos também aceitam digitação manual.
-   - **Dois turnos** — A folha se adapta ao turno selecionado: na manhã exibe três clínicos; na noite, entram **Raio-X**, **Caixa** e **Imobilização**.
+   - **Integração com a Escala Diária** — A lupa ao lado da folha preenche automaticamente a equipe que está saindo: a da **tarde**, na passagem das 19h, ou a da **noite**, na passagem das 7h. Todos os campos também aceitam digitação manual.
+   - **Dois turnos** — A folha se adapta ao turno selecionado: na tarde exibe três clínicos; na noite, entram **Raio-X**, **Caixa** e **Imobilização**.
+   - **Agentes de portaria** — A Escala Diária registra até três agentes na manhã e três na tarde; a passagem recebe os da tarde.
+   - **Versão legada** — Um botão alterna entre a folha nova e o modelo antigo da Emergência 24H, preservando o que já foi preenchido.
    - **Data e hora automáticas** — São preenchidas ao abrir a tela e atualizadas no momento exato da impressão.
    - **Objetos e pendências** — Marcação de SIM/NÃO com um clique e seletor de status (**Tudo OK** ou **Em Análise**) para exames laboratoriais, exames de imagem e procedimentos.
 
@@ -102,9 +104,9 @@ Para elevar a experiência do usuário e garantir conformidade rígida de segura
 #### 7. Passagem de Plantão (Nova Funcionalidade)
 *A folha se adapta ao turno: à noite, entram Raio-X, Caixa e Imobilização.*
 
-| Turno da Manhã | Turno da Noite |
+| Turno da Tarde | Turno da Noite |
 | :---: | :---: |
-| ![Passagem de Plantão Manhã](assets/screenshots/PagePassagemPlantao.png) | ![Passagem de Plantão Noite](assets/screenshots/PagePassagemPlantaoNoite.png) |
+| ![Passagem de Plantão Tarde](assets/screenshots/PagePassagemPlantao.png) | ![Passagem de Plantão Noite](assets/screenshots/PagePassagemPlantaoNoite.png) |
 
 ## Tecnologias Utilizadas
 
@@ -146,7 +148,7 @@ termos-24h/
 └── assets/
     ├── escala_diaria/  # Imagens de turno, template PDF e PDFs de visualização
     ├── novidades/      # Clipes de demonstração dos módulos
-    ├── passagem_plantao/ # Modelo oficial PDF da passagem de plantão
+    ├── passagem_plantao/ # Modelos PDF da passagem de plantão (novo e legado) e fonte da versão legada
     ├── fusma/          # Capa FUSMA.jpg, favicon FusmaPage.png e template termo_fusma_preenchivel.pdf
     ├── fusex/          # Capa FUSEX.jpg, favicon FusexPage.png e template termo_fusex_preenchivel.pdf
     ├── guias_opme/     # Templates oficiais PDF das guias OPME por operadora
@@ -205,6 +207,10 @@ HOSPITAL SANTA CASA DE MISERICORDIA DE MACEIÓ
 ### Página de Passagem de Plantão (Nova Funcionalidade!)
 
 ![Página de Passagem de Plantão](assets/screenshots/PagePassagemPlantao.png)
+
+### Passagem de Plantão (Versão Legada)
+
+![Passagem de Plantão Versão Legada](assets/screenshots/PagePassagemPlantaoLegada.png)
 
 ---
 
